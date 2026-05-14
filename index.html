@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BurmeseBites</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:linear-gradient(135deg, #ffda6a, #fff7de);
+      color:#222;
+    }
+
+    header{
+      background:#d89b00;
+      color:white;
+
+      padding:20px 10%;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      position:sticky;
+      top:0;
+      z-index:1000;
+
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1{
+      font-size:28px;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 10px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: white;
+      margin: 3px 0;
+      transition: 0.3s;
+    }
+
+    nav{
+      display:flex;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:20px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#fff7de;
+    }
+
+    .hero{
+      height:90vh;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      text-align:center;
+
+      background:
+      linear-gradient(rgba(216,155,0,0.55), rgba(0,0,0,0.45)),
+      url('https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.themanual.com%2Fwp-content%2Fuploads%2Fsites%2F9%2F2020%2F09%2Ftop-burmese-1.jpg%3Ffit%3D800%252C800%26p%3D1&f=1&nofb=1&ipt=5fc4985188304b26b162a56800a31a00d40048b93369a7056b1bf444bfa38e2b') center/cover;
+
+      color:white;
+      padding:20px;
+    }
+
+    .hero-content h2{
+      font-size:55px;
+      margin-bottom:20px;
+      text-shadow:2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .hero-content p{
+      font-size:20px;
+      margin-bottom:30px;
+      line-height:1.6;
+    }
+
+    .btn{
+      padding:12px 24px;
+      background:#d89b00;
+      color:white;
+      text-decoration:none;
+      border-radius:8px;
+      font-weight:bold;
+      transition:0.3s;
+      display:inline-block;
+      box-shadow:0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover{
+      background:#c98a00;
+      transform:translateY(-3px);
+      box-shadow:0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    section{
+      padding:90px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:40px;
+      font-size:36px;
+      color:#c98a00;
+    }
+
+    .about{
+      text-align:center;
+      line-height:1.8;
+      max-width:800px;
+      margin:auto;
+      font-size:18px;
+    }
+
+    .menu-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      border-radius:12px;
+      overflow:hidden;
+
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+
+      border:2px solid rgba(216,155,0,0.15);
+
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px) scale(1.05);
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      transition:transform 0.3s;
+    }
+
+    .card img:hover{
+      transform:scale(1.1);
+    }
+
+    .card-content{
+      padding:20px;
+    }
+
+    .card-content h3{
+      margin-bottom:10px;
+      color:#c98a00;
+    }
+
+    .card-content p{
+      line-height:1.7;
+    }
+
+    .history{
+      background:#fff7de;
+
+      border-radius:15px;
+      padding:40px;
+
+      line-height:1.8;
+
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .history h3{
+      color:#c98a00;
+      margin-bottom:10px;
+    }
+
+    .team-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+      margin-top:30px;
+    }
+
+    .team-card{
+      background:#fff7de;
+
+      padding:25px;
+
+      border-radius:15px;
+
+      text-align:center;
+
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+
+      border:2px solid rgba(216,155,0,0.15);
+
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+
+    .team-card:hover{
+      transform:translateY(-5px) scale(1.05);
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .team-card img{
+      width:120px;
+      height:120px;
+
+      border-radius:50%;
+      object-fit:cover;
+
+      margin-bottom:15px;
+
+      border:4px solid #ffda6a;
+      transition:transform 0.3s;
+    }
+
+    .team-card img:hover{
+      transform:scale(1.1);
+    }
+
+    .team-card h3{
+      color:#c98a00;
+      margin-bottom:8px;
+    }
+
+    footer{
+      background:#d89b00;
+      color:white;
+
+      text-align:center;
+
+      padding:30px;
+      margin-top:50px;
+    }
+
+    @media(max-width:768px){
+
+      .hero-content h2{
+        font-size:38px;
+      }
+
+      .hero-content p{
+        font-size:17px;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #d89b00;
+        flex-direction: column;
+        display: none;
+      }
+
+      #menu-toggle:checked ~ nav {
+        display: flex;
+      }
+
+      nav a {
+        margin: 10px 0;
+        padding: 10px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <h1><u>BurmeseBites</u></h1>
+
+    <input type="checkbox" id="menu-toggle" style="display:none;">
+
+    <label for="menu-toggle" class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#menu">Foods</a>
+      <a href="#history">History</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h2>
+        Taste Myanmar,<br>
+        One Bite At A Time
+      </h2>
+
+      <p>
+        Student-made Myanmar food stall sharing authentic
+        Burmese flavors, culture, and tradition.
+      </p>
+
+      <a href="#menu" class="btn">Explore Foods</a>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <h2 class="section-title">About Us</h2>
+
+    <div class="about">
+
+      <p>
+        Myanmar, also known as Burma, is a Southeast Asian country known for its rich culture and unique cuisine. Burmese food is deeply traditional and brings people together through shared flavors and recipes.
+        <br><br>
+        At our pop-up stall, we’re excited to share authentic tastes of Myanmar through classic dishes that reflect its vibrant food culture. We hope you enjoy a small experience of Myanmar’s warmth and hospitality through our food.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- MENU -->
+
+  <section id="menu">
+
+    <h2 class="section-title">Featured Foods</h2>
+
+    <div class="menu-grid">
+
+      <!-- CARD 1 -->
+
+      <div class="card">
+
+        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fi.pinimg.com%2F736x%2F3b%2Fc2%2F0f%2F3bc20fa46e7cd7b82f4377bf58b88071--burmese-food-rice-salad.jpg&f=1&nofb=1&ipt=7ff8306138d67d5cbbe40f4518bf101d2c817b98a04435c80e25809673148c6a" alt="Hta Min Thote  - Mixed rice dish with Mote Lat Saung , chili, and toppings; classic Burmese “thoke” street food." loading="lazy">
+
+        <div class="card-content">
+
+          <h3>Hta Min Thote </h3>
+          
+          <p>
+            Mixed rice dish with Mote Lat Saung , chili, and toppings; classic Burmese “thoke” street food.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 2 -->
+
+      <div class="card">
+
+        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fs.isanook.com%2Ftr%2F0%2Fud%2F280%2F1401297%2F2.jpg&f=1&nofb=1&ipt=bfa17bdb26c74a0cd4f404984f93aca174d4590c5d960ba4efa6dad4b3f223ad" alt="La Phat Thote - Fermented tea leaves mixed with nuts and crunchy toppings; traditional Myanmar national dish." loading="lazy">
+
+        <div class="card-content">
+
+          <h3>La Phat Thote</h3>
+
+          <p>
+            Fermented tea leaves mixed with nuts and crunchy toppings; traditional Myanmar national dish.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 3 -->
+
+      <div class="card">
+
+        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthumbs.dreamstime.com%2Fb%2Fmyanmar-traditional-classic-white-flat-noodle-salad-called-khauk-swe-thoke-bowl-closeup-view-259045628.jpg&f=1&nofb=1&ipt=3ffac853dcf57de240204744a1724e77dead497248c5aed71324ccf71ade2575" alt="Khout Swel Thote  - Cold noodles mixed with Mote Lat Saung , chili, and vegetables; popular street food." loading="lazy">
+
+        <div class="card-content">
+
+          <h3>Khout Swel Thote </h3>
+
+          <p>
+            Cold noodles mixed with Mote Lat Saung , chili, and vegetables; popular street food.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 4 -->
+
+      <div class="card">
+
+        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.atravel.blog%2Fcontent%2Fimages%2Frecipes%2Fmont-lone-yay-paw.webp&f=1&nofb=1&ipt=2b74484c40600fdc70dc86f569b9fe17a69b0ce23c9cf96cc206372761600188" alt="Mote Lone Yay Paw - Sweet sticky rice balls in palm sugar syrup; festive Burmese dessert." loading="lazy">
+
+        <div class="card-content">
+
+          <h3>Mote Lone Yay Paw</h3>
+
+          <p>
+            Sweet sticky rice balls in palm sugar syrup; festive Burmese dessert.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 5 -->
+
+      <div class="card">
+
+        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ffavrecipes.com%2Fwp-content%2Fuploads%2F2025%2F04%2Fu6982857984_httpss.mj_.runEaKiZHLRHqE_Corn_Salad_Recipe_-v_6._1b77465f-ee94-4b03-868f-7f3400135942_0.png&f=1&nofb=1&ipt=f054506f7381aea5a69c5b34c264d30c6f352bf9fc6368633c154163924ea3a7" alt="Pyaung Phoo La Phat Thote  - La Phat Thote mixed with sweet corn; modern Burmese fusion." loading="lazy">
+
+        <div class="card-content">
+
+          <h3>Corn Tea Leaf Salad</h3>
+
+          <p>
+            Tea leaf salad mixed with sweet corn; modern Burmese fusion.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 6 -->
+
+      <div class="card">
+
+        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.chefspencil.com%2Fwp-content%2Fuploads%2FMont-Let-Saung-768x701.jpg&f=1&nofb=1&ipt=07869fae59ee2c186c2e859aa787786a27941a3a576b06da771ebb30447f4a80" alt="Mote Lat Saung  - Fried Mote Lat Saung  used as a topping for noodles and salads; key Burmese flavor base." loading="lazy">
+
+        <div class="card-content">
+
+          <h3>Mote Lat Saung </h3>
+
+          <p>
+            Coconut milk with rice flour jellies, served over ice; a refreshing summer treat.
+          </p>
+
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- HISTORY -->
+
+  <section id="history">
+
+    <h2 class="section-title">Origin of the Dish</h2>
+
+    <div class="history">
+
+      <h3>Myanmar Cuisine</h3>
+
+      <p>
+        Myanmar cuisine combines influences from India,
+        China, and Thailand while maintaining its own
+        unique flavors and traditions.
+      </p>
+
+      <br>
+
+      <h3>La Phat Thote, "Fermented Tea Leaf Salad"</h3>
+
+      <p>
+        Myanmar is one of the few countries where tea leaves
+        are eaten as food rather than only being used for drinks.
+      </p>
+
+      <br>
+
+      <h3>Khout Swel Thote, "Noodle Salad"</h3>
+
+      <p>
+        Influenced by Chinese noodle culture and adapted into Myanmar’s thoke style of mixing noodles with bold local flavors.
+      </p>
+
+      <br>
+
+      <h3>Mote Lone Yay Paw, "Glutinous Rice Dumplings"</h3>
+
+      <p>
+        A classic festive dessert made during Burmese celebrations like Thingyan, symbolizing sharing and togetherness.
+      </p>
+
+      <br>
+      <h3>Pyaung Phoo La Phat Thote, "Mixed Corn Tea Leaf Salad"  </h3>
+
+      <p>
+        A modern twist on traditional La Phat Thote, showing how Burmese cuisine adapts local ingredients into classic dishes.
+      </p>
+
+      <br>
+      <h3>Mote Lat Saung, "Coconut Jelly Dessert"</h3>
+        <p>
+        A cooling Burmese dessert, made with rice flour jellies and sweet coconut milk, served over ice and cherished during the summer months.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <h2 class="section-title">Meet Our Team</h2>
+
+    <div class="team-grid">
+
+      <div class="team-card">
+
+        <img src="images/pinky.png" alt="Pinky - Team member of BurmeseBites" loading="lazy">
+
+        <h3>Pinky</h3>
+        <a href="https://www.instagram.com/pink.yy.m?igsh=MWN6cHVsdHpheGE0aw=="><p>@pinky.yy.m</p></a>
+
+      </div>
+
+      <div class="team-card">
+
+        <img src="images/yuri.png" alt="Yuri - Team member of BurmeseBites" loading="lazy">
+
+        <h3>Yuri</h3>
+        <a href="https://www.instagram.com/yurrii.n?igsh=MW16Z295N211cjF3OA=="><p>@yurrii.n</p></a>
+
+      </div>
+
+      <div class="team-card">
+
+        <img src="images/kenny.png" alt="Kenny - Team member of BurmeseBites" loading="lazy">
+
+        <h3>Kenny</h3>
+        <a href="https://www.instagram.com/kenny_foryou10?igsh=MWxnN3lhYzZ3cm1yOA=="><p>@kenny_foryou10</p></a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      © 2026 BurmeseBites.
+    </p>
+
+  </footer>
+
+  <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+  <script>
+    ScrollReveal().reveal('.section-title', { delay: 200, distance: '50px', origin: 'bottom' });
+    ScrollReveal().reveal('.about', { delay: 300, distance: '50px', origin: 'bottom' });
+    ScrollReveal().reveal('.card', { delay: 400, interval: 200, distance: '50px', origin: 'bottom' });
+    ScrollReveal().reveal('.history', { delay: 300, distance: '50px', origin: 'left' });
+    ScrollReveal().reveal('.team-card', { delay: 400, interval: 200, distance: '50px', origin: 'bottom' });
+  </script>
+
+</body>
+</html>
